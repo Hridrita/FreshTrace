@@ -15,7 +15,7 @@ import { formatBDT } from "@/lib/freshness";
  * the order will be placed at.
  */
 export const metadata = {
-  title: "Your cart — FreshTrace",
+  title: "Your cart — FreshTrace app",
   description: "Review the produce in your basket before placing your order.",
 };
 
