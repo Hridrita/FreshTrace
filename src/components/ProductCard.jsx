@@ -27,8 +27,8 @@ import {
  */
 export default function ProductCard({ product, bestBatch }) {
     const localProductImages = {
-  "FR-MNG-ALPHONSO": "/products/alex-bayev-SDMpUqQQuzI-unsplash.jpg",
   "FR-ORG-CALAMANSI": "/products/istockphoto-2226971916-612x612.webp",
+  "FR-MNG-ALPHONSO": "/products/alex-bayev-SDMpUqQQuzI-unsplash.jpg",
   "FR-HER-CORIANDER": "/products/ruben-sukatendel-nncZUKasbhc-unsplash.jpg",
   "FR-VEG-GOURD": "/products/spencer-liao-3ztLmPAz9lw-unsplash.jpg",
 };

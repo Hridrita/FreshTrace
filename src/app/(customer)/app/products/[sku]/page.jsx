@@ -56,6 +56,15 @@ async function ProductDetail({ sku }) {
     notFound();
   }
 
+    const localProductImages = {
+    "FR-MNG-ALPHONSO": "/products/alex-bayev-SDMpUqQQuzI-unsplash.jpg",
+    "FR-ORG-CALAMANSI": "/products/istockphoto-2226971916-612x612.webp",
+    "FR-HER-CORIANDER": "/products/ruben-sukatendel-nncZUKasbhc-unsplash.jpg",
+    "FR-VEG-GOURD": "/products/spencer-liao-3ztLmPAz9lw-unsplash.jpg",
+  };
+
+  const imageUrl = localProductImages[product.sku] || product.imageUrl;
+
   const batches = await getAvailableBatches(product.id);
 
   // The cart belongs to an account, so the add-to-basket control needs to
@@ -98,10 +107,10 @@ async function ProductDetail({ sku }) {
         {/* ── Main column ──────────────────────────────────────────── */}
         <div>
           <div className="flex aspect-[16/9] items-center justify-center overflow-hidden rounded-card bg-gradient-to-br from-brand-50 via-sand-50 to-sand-100">
-            {product.imageUrl ? (
+            {imageUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={product.imageUrl}
+                src={imageUrl}
                 alt={product.name}
                 className="size-full object-cover"
               />
