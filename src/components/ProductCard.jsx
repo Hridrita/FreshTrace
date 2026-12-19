@@ -26,6 +26,14 @@ import {
  * @param {object} [props.bestBatch] the best available batch, if any
  */
 export default function ProductCard({ product, bestBatch }) {
+    const localProductImages = {
+  "FR-MNG-ALPHONSO": "/products/alex-bayev-SDMpUqQQuzI-unsplash.jpg",
+  "FR-ORG-CALAMANSI": "/products/istockphoto-2226971916-612x612.webp",
+  "FR-HER-CORIANDER": "/products/ruben-sukatendel-nncZUKasbhc-unsplash.jpg",
+  "FR-VEG-GOURD": "/products/spencer-liao-3ztLmPAz9lw-unsplash.jpg",
+};
+
+  const imageUrl = localProductImages[product.sku] || product.imageUrl;
   const hasStock = Boolean(bestBatch);
   const tier = bestBatch?.tier;
   const presentation = getTierPresentation(tier);
@@ -37,10 +45,10 @@ export default function ProductCard({ product, bestBatch }) {
     <article className="group relative flex h-full flex-col overflow-hidden rounded-card border border-sand-200 bg-white shadow-soft transition duration-200 hover:-translate-y-0.5 hover:border-sand-300 hover:shadow-lifted focus-within:-translate-y-0.5 focus-within:shadow-lifted">
       {/* ── Media / placeholder ─────────────────────────────────────── */}
       <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gradient-to-br from-brand-50 via-sand-50 to-sand-100">
-        {product.imageUrl ? (
+        {imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={product.imageUrl}
+            src={imageUrl}
             alt={product.name}
             className="size-full object-cover transition duration-300 group-hover:scale-[1.03]"
           />
